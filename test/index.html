@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<title>Test reels</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1c3fd8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Test reels">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;800&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head><body>
+<div id="ctl"><button id="snd" aria-pressed="false">Sunet: nu</button><button id="open">Test</button></div>
+<div id="msg" role="status"></div>
+<main id="feed" tabindex="0" aria-label="Reels, derulează în jos"></main>
+<dialog id="panel" aria-label="Setările și rezultatele testului">
+<div class="head">Test pe iPhone <button class="btn alt" id="close">Închide</button></div>
+<p id="inst"></p>
+<fieldset><legend>Ce rulează în feed</legend>
+<label><input type="radio" name="mod" value="lot">Doar lotul pregătit</label>
+<label><input type="radio" name="mod" value="mix">Lotul, apoi reels generate pe loc</label></fieldset>
+<fieldset><legend>Domenii pentru cele generate</legend><div class="doms" id="doms"></div></fieldset>
+<h2>Cheia Gemini</h2>
+<p>Doar pentru reels generate pe loc. Rămâne pe acest telefon și pleacă numai spre Google. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Fă o cheie gratuită</a> și nu porni facturarea pe proiectul ei.</p>
+<form id="kf"><label for="key" id="kl">Cheia</label><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="row"><button class="btn">Salvează cheia</button><button class="btn alt" type="button" id="kdel">Șterge cheia</button></div></form><p id="kmsg" role="status"></p>
+<h2>Rezultate</h2><p>Se completează singure pe măsură ce derulezi. Copiază-le și trimite-le lui Claude. Cheia nu e inclusă.</p>
+<ul id="rez"></ul><div class="row"><button class="btn" id="copy">Copiază rezultatele</button></div>
+</dialog>
+<script src="reels.js"></script><script src="genereaza.js"></script><script src="app.js"></script>
+</body></html>
