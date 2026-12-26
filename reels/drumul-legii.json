@@ -1,0 +1,116 @@
+{
+ "id": "drumul-legii",
+ "domeniu": "Politică",
+ "tema": "cum funcționează statul",
+ "usor": false,
+ "titlu": "Ce urmează după prima cameră",
+ "idee": "De regulă, a doua cameră decide definitiv, apoi legea merge la promulgare.",
+ "sablon": "pasi",
+ "date": {
+  "pasi": [
+   "Prima cameră votează",
+   "A doua cameră decide, de regulă definitiv",
+   "Președintele promulgă sau cere reexaminare",
+   "Lege promulgată"
+  ],
+  "scene": [
+   {
+    "activ": [
+     0
+    ],
+    "semn": true
+   },
+   {
+    "activ": [
+     0,
+     1
+    ],
+    "arata": [
+     0,
+     1
+    ]
+   },
+   {
+    "activ": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "activ": [
+     0
+    ],
+    "semn": true,
+    "arata": [
+     0
+    ]
+   }
+  ]
+ },
+ "scene": [
+  {
+   "fraze": [
+    "O lege a trecut de prima cameră a Parlamentului.",
+    "E gata?"
+   ]
+  },
+  {
+   "fraze": [
+    "Nu încă.",
+    "Merge la cealaltă cameră, care, de regulă, decide definitiv."
+   ]
+  },
+  {
+   "fraze": [
+    "Apoi ajunge la președinte, care o promulgă în cel mult 20 de zile.",
+    "Înainte, poate cere o singură dată ca Parlamentul să o reexamineze."
+   ]
+  },
+  {
+   "fraze": [
+    "Un detaliu mai puțin știut: dacă prima cameră nu decide la timp, de obicei în 45 de zile, proiectul se consideră adoptat acolo."
+   ]
+  }
+ ],
+ "simplu": "Gândește-te la două semnături și o ștampilă. Prima cameră se uită prima, a doua are de obicei ultimul cuvânt, iar președintele pune ștampila. El poate trimite legea înapoi la Parlament, dar o singură dată.",
+ "surse": [
+  {
+   "titlu": "Constituția României, articolul 75: Sesizarea Camerelor",
+   "autor": "text legal, publicat pe legeaz.net",
+   "data": "consultat în decembrie 2026",
+   "url": "https://legeaz.net/constitutia-romaniei/articolul-75-constitutie"
+  },
+  {
+   "titlu": "Constituția României, articolul 77: Promulgarea legii",
+   "autor": "text legal, publicat pe legeaz.net",
+   "data": "consultat în decembrie 2026",
+   "url": "https://legeaz.net/constitutia-romaniei/articolul-77-constitutie"
+  }
+ ],
+ "rostit": {
+  "20 de": "douăzeci de",
+  "45 de": "patruzeci și cinci de"
+ },
+ "nota": "România, după Constituția consultată în decembrie 2026. Pentru coduri și legi complexe, termenul primei camere e de 60 de zile. După reexaminare sau un control de constituționalitate, promulgarea se face în cel mult 10 zile.",
+ "timpi": {
+  "fraze": [
+   [
+    0.0,
+    3.11
+   ],
+   [
+    4.31,
+    5.16
+   ],
+   [
+    9.25,
+    14.05
+   ],
+   [
+    18.94
+   ]
+  ],
+  "total": 28.63
+ }
+}

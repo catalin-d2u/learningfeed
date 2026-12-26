@@ -1,0 +1,140 @@
+{
+ "id": "cleopatra-luna",
+ "domeniu": "Cultură generală",
+ "tema": "istorie",
+ "usor": true,
+ "titlu": "Cleopatra, mai aproape de Lună",
+ "idee": "Între Marea Piramidă și Cleopatra au trecut mai mulți ani decât între Cleopatra și aselenizare.",
+ "sablon": "cronologie",
+ "date": {
+  "ev": [
+   {
+    "an": -2560,
+    "nume": "Marea Piramidă (aprox.)"
+   },
+   {
+    "an": -30,
+    "nume": "moare Cleopatra"
+   },
+   {
+    "an": 1969,
+    "nume": "primii oameni pe Lună"
+   }
+  ],
+  "arce": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "scene": [
+   {
+    "ev": [
+     1
+    ],
+    "tare": 1
+   },
+   {
+    "ev": [
+     0,
+     1
+    ]
+   },
+   {
+    "ev": [
+     0,
+     1
+    ],
+    "arce": [
+     0
+    ]
+   },
+   {
+    "ev": [
+     0,
+     1,
+     2
+    ],
+    "arce": [
+     0,
+     1
+    ],
+    "tare": 1
+   }
+  ]
+ },
+ "scene": [
+  {
+   "fraze": [
+    "De cine era Cleopatra mai aproape în timp: de constructorii Marii Piramide sau de primii oameni pe Lună?"
+   ]
+  },
+  {
+   "fraze": [
+    "Marea Piramidă din Giza e datată cam în anul 2560 înainte de Hristos."
+   ]
+  },
+  {
+   "fraze": [
+    "Cleopatra a murit în anul 30 înainte de Hristos, adică după vreo 2500 de ani."
+   ]
+  },
+  {
+   "fraze": [
+    "De la ea până la aselenizarea din 1969 au trecut mai puțin de 2000.",
+    "Pentru Cleopatra, piramidele erau deja antichitate."
+   ]
+  }
+ ],
+ "simplu": "Egiptul antic a durat enorm. Când Cleopatra privea piramidele, ele erau mai vechi pentru ea decât este ea pentru noi. Distanța: cam 2530 de ani până la piramide și cam 2000 de ani până la primii oameni pe Lună.",
+ "surse": [
+  {
+   "titlu": "The Great Pyramid of Giza, c. 2560 BCE",
+   "autor": "Simeon Netchev, World History Encyclopedia",
+   "data": "21 aprilie 2022",
+   "url": "https://www.worldhistory.org/image/15685/the-great-pyramid-of-giza-c-2560-bce/"
+  },
+  {
+   "titlu": "Cleopatra dies",
+   "autor": "HISTORY.com",
+   "data": "actualizat la 10 august 2026",
+   "url": "https://www.history.com/this-day-in-history/august-10/cleopatra-commits-suicide"
+  },
+  {
+   "titlu": "So, Cleopatra lived closer in time to the first lunar landing than the Great Pyramids",
+   "autor": "Rolando Y. Wee, WorldAtlas",
+   "data": "13 martie 2019",
+   "url": "https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html"
+  }
+ ],
+ "rostit": {
+  "2560": "două mii cinci sute șaizeci",
+  "anul 30": "anul treizeci",
+  "2500 de": "două mii cinci sute de",
+  "1969": "o mie nouă sute șaizeci și nouă",
+  "2000": "două mii"
+ },
+ "nota": "Data piramidei este aproximativă, deci și distanța dintre ani.",
+ "timpi": {
+  "fraze": [
+   [
+    0.0
+   ],
+   [
+    6.27
+   ],
+   [
+    12.4
+   ],
+   [
+    19.18,
+    25.15
+   ]
+  ],
+  "total": 29.18
+ }
+}

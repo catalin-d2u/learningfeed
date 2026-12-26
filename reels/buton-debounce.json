@@ -1,0 +1,170 @@
+{
+ "id": "buton-debounce",
+ "domeniu": "Embedded",
+ "tema": "intrări digitale",
+ "usor": false,
+ "titlu": "De ce un buton se apasă de mai multe ori",
+ "idee": "Contactele butonului sar câteva milisecunde, așa că programul așteaptă puțin și citește din nou.",
+ "sablon": "semnal",
+ "date": {
+  "axa": "schemă, nu la scară",
+  "urme": [
+   {
+    "nume": "Degetul tău",
+    "niveluri": [
+     [
+      0.12,
+      1
+     ],
+     [
+      0.86,
+      0
+     ]
+    ]
+   },
+   {
+    "nume": "Contactul, de aproape",
+    "niveluri": [
+     [
+      0.12,
+      1
+     ],
+     [
+      0.15,
+      0
+     ],
+     [
+      0.19,
+      1
+     ],
+     [
+      0.22,
+      0
+     ],
+     [
+      0.25,
+      1
+     ],
+     [
+      0.27,
+      0
+     ],
+     [
+      0.29,
+      1
+     ],
+     [
+      0.86,
+      0
+     ]
+    ]
+   },
+   {
+    "nume": "După debounce",
+    "niveluri": [
+     [
+      0.52,
+      1
+     ],
+     [
+      0.92,
+      0
+     ]
+    ]
+   }
+  ],
+  "scene": [
+   {
+    "arata": [
+     0
+    ]
+   },
+   {
+    "arata": [
+     0,
+     1
+    ],
+    "tare": 1
+   },
+   {
+    "arata": [
+     0,
+     1
+    ],
+    "tare": 1
+   },
+   {
+    "arata": [
+     0,
+     1,
+     2
+    ],
+    "fereastra": [
+     0.12,
+     0.52
+    ]
+   }
+  ]
+ },
+ "scene": [
+  {
+   "fraze": [
+    "Ai apăsat butonul o singură dată.",
+    "De ce vede microcontrolerul mai multe apăsări?"
+   ]
+  },
+  {
+   "fraze": [
+    "Pentru că, la atingere, contactele metalice din buton sar.",
+    "Timp de câteva milisecunde se lipesc și se desprind de mai multe ori."
+   ]
+  },
+  {
+   "fraze": [
+    "Pentru tine e o clipă, dar microcontrolerul citește atât de repede încât poate număra fiecare săritură."
+   ]
+  },
+  {
+   "fraze": [
+    "Soluția se numește debounce.",
+    "După prima schimbare, programul așteaptă, de exemplu, 40 de milisecunde și citește din nou.",
+    "Dacă butonul e tot apăsat, numără o singură apăsare."
+   ]
+  }
+ ],
+ "simplu": "E ca o minge scăpată pe podea: ai lăsat-o o dată, dar lovește de mai multe ori până se oprește. Programul nu numără toate loviturile. Așteaptă să se liniștească mingea și abia apoi se uită.",
+ "surse": [
+  {
+   "titlu": "Debouncing, Physical Computing",
+   "autor": "Jon E. Froehlich, Makeability Lab, University of Washington",
+   "data": "consultat în decembrie 2026",
+   "url": "https://makeabilitylab.github.io/physcomp/arduino/debouncing.html"
+  }
+ ],
+ "rostit": {
+  "debounce": "dibauns",
+  "40 de": "patruzeci de",
+  "microcontrolerul": "micro controlerul"
+ },
+ "timpi": {
+  "fraze": [
+   [
+    0.0,
+    2.5
+   ],
+   [
+    5.68,
+    9.6
+   ],
+   [
+    14.34
+   ],
+   [
+    21.1,
+    23.14,
+    29.7
+   ]
+  ],
+  "total": 34.09
+ }
+}

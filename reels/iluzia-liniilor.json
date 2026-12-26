@@ -1,0 +1,94 @@
+{
+ "id": "iluzia-liniilor",
+ "domeniu": "Psihologie",
+ "tema": "cum percepem",
+ "usor": true,
+ "titlu": "Ochii tăi și cele două linii",
+ "idee": "O iluzie poate rămâne puternică și după ce știi adevărul. Când contează, măsoară.",
+ "sablon": "alege",
+ "date": {
+  "figura": "linii",
+  "variante": [
+   "Cea de sus",
+   "Cea de jos",
+   "Sunt egale"
+  ],
+  "corect": 2,
+  "scene": [
+   {
+    "coduri": 1
+   },
+   {
+    "coduri": 1
+   },
+   {
+    "coduri": 0,
+    "rigla": true,
+    "raspuns": true
+   },
+   {
+    "coduri": 1,
+    "raspuns": true
+   }
+  ]
+ },
+ "scene": [
+  {
+   "fraze": [
+    "Care linie e mai lungă: cea de sus sau cea de jos?",
+    "Alege repede."
+   ]
+  },
+  {
+   "fraze": [
+    "De obicei pare mai lungă cea cu codițele desfăcute în afară."
+   ]
+  },
+  {
+   "fraze": [
+    "Acum scoatem codițele.",
+    "Liniile sunt egale."
+   ]
+  },
+  {
+   "fraze": [
+    "Le punem la loc și iluzia revine, deși știi deja răspunsul.",
+    "De ce apare exact, cercetătorii încă discută.",
+    "Ce poți lua cu tine: siguranța că vezi bine nu e o dovadă.",
+    "Când contează, măsoară."
+   ]
+  }
+ ],
+ "simplu": "Creierul nu vede linia singură, ci tot desenul. Codițele îl trag pe sfoară. Și, chiar dacă afli trucul, imaginea nu se corectează singură, așa că o riglă rămâne mai de încredere decât impresia.",
+ "surse": [
+  {
+   "titlu": "Müller-Lyer Illusion",
+   "autor": "Donaldson și Macpherson, The Illusions Index, University of Glasgow",
+   "data": "iulie 2017",
+   "url": "https://illusionsindex.org/i/mueller-lyer"
+  }
+ ],
+ "nota": "Forța iluziei diferă de la om la om.",
+ "timpi": {
+  "fraze": [
+   [
+    0.0,
+    3.06
+   ],
+   [
+    4.59
+   ],
+   [
+    8.94,
+    10.6
+   ],
+   [
+    12.43,
+    16.66,
+    19.85,
+    23.91
+   ]
+  ],
+  "total": 26.18
+ }
+}

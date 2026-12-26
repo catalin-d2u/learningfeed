@@ -1,0 +1,125 @@
+{
+ "id": "abs-pedala",
+ "domeniu": "Automotive",
+ "tema": "frânare",
+ "usor": false,
+ "titlu": "De ce tremură pedala de frână",
+ "idee": "ABS slăbește și strânge frâna foarte repede, ca roata să nu rămână blocată.",
+ "sablon": "pasi",
+ "date": {
+  "desen": "roata",
+  "ciclu": 0,
+  "pasi": [
+   "Senzorul simte că roata se blochează",
+   "ABS slăbește frâna",
+   "Roata se învârte din nou",
+   "ABS strânge iar frâna"
+  ],
+  "scene": [
+   {
+    "activ": [
+     0
+    ],
+    "arata": [],
+    "roata": "merge",
+    "stare": "frânezi"
+   },
+   {
+    "activ": [
+     0
+    ],
+    "semn": true,
+    "arata": [
+     0
+    ],
+    "roata": "blocata",
+    "stare": "blocată"
+   },
+   {
+    "activ": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "ritm": 0.9,
+    "roata": "abs",
+    "stare": "cu ABS"
+   },
+   {
+    "activ": [
+     1,
+     2,
+     3,
+     0
+    ],
+    "ritm": 0.9,
+    "roata": "abs",
+    "stare": "cu ABS"
+   }
+  ]
+ },
+ "scene": [
+  {
+   "fraze": [
+    "De ce tremură pedala când frânezi brusc pe drum alunecos?"
+   ]
+  },
+  {
+   "fraze": [
+    "O roată blocată alunecă, iar mașina nu mai ascultă bine de volan."
+   ]
+  },
+  {
+   "fraze": [
+    "Senzorii simt că roata stă să se blocheze.",
+    "ABS-ul slăbește frâna, apoi o strânge la loc, la unele sisteme de până la 15 ori pe secundă."
+   ]
+  },
+  {
+   "fraze": [
+    "Asta simți în pedală, și de obicei e semn că sistemul lucrează.",
+    "Nu pompa frâna: ține apăsat ferm și ocolește obstacolul."
+   ]
+  }
+ ],
+ "simplu": "ABS face în locul tău ce încercau șoferii să facă singuri: apasă și eliberează frâna, doar că mult mai repede. Roata continuă să se învârtă, deci poți vira. Atenție: pe pietriș sau pe zăpadă afânată, distanța de oprire poate fi mai lungă.",
+ "surse": [
+  {
+   "titlu": "Broșură despre sistemul ABS (în engleză)",
+   "autor": "NHTSA, agenția americană pentru siguranța traficului",
+   "data": "copie de arhivă, consultată în decembrie 2026",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/144/144771.html"
+  },
+  {
+   "titlu": "How Anti-Lock Brakes Work",
+   "autor": "HowStuffWorks",
+   "data": "consultat în decembrie 2026",
+   "url": "https://science.howstuffworks.com/anti-lock-brake.htm"
+  }
+ ],
+ "rostit": {
+  "ABS-ul": "a be se ul",
+  "15 ori": "cincisprezece ori"
+ },
+ "nota": "Sfatul e pentru mașini cu ABS. Regulile manualului mașinii tale au prioritate.",
+ "timpi": {
+  "fraze": [
+   [
+    0.0
+   ],
+   [
+    3.94
+   ],
+   [
+    8.63,
+    11.58
+   ],
+   [
+    18.98,
+    23.19
+   ]
+  ],
+  "total": 27.96
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "id": "led-rezistor",
+ "domeniu": "Electronică",
+ "tema": "componente de bază",
+ "usor": false,
+ "titlu": "De ce are LED-ul nevoie de rezistor",
+ "idee": "Rezistorul preia restul de tensiune și ține curentul prin LED sub limită.",
+ "sablon": "schema",
+ "date": {
+  "sursa": "12 V",
+  "rezistor": "2 kΩ",
+  "scene": [
+   {
+    "curent": 0.8
+   },
+   {
+    "curent": 0.3,
+    "rezistor": false,
+    "nota": "tensiune puțin mai mare…",
+    "creste": 1.6
+   },
+   {
+    "curent": 2.2,
+    "rezistor": false,
+    "led": "ars",
+    "dupa": 2.6,
+    "nota": "mult mai mult curent",
+    "notaDupa": "LED ars"
+   },
+   {
+    "curent": 0.8,
+    "nota": "cam 5 mA"
+   }
+  ]
+ },
+ "scene": [
+  {
+   "fraze": [
+    "De ce i se pune unui LED un rezistor în cale?"
+   ]
+  },
+  {
+   "fraze": [
+    "LED-ul nu se poartă ca un rezistor obișnuit.",
+    "După un anumit prag, o creștere mică de tensiune crește foarte mult curentul."
+   ]
+  },
+  {
+   "fraze": [
+    "Fără nimic care să-l limiteze, curentul trece de maximul suportat și LED-ul se arde."
+   ]
+  },
+  {
+   "fraze": [
+    "Rezistorul preia restul de tensiune și ține curentul în frâu.",
+    "De exemplu, la 12 volți, cu 2 kiloohmi în cale, prin LED trec cam 5 miliamperi."
+   ]
+  }
+ ],
+ "simplu": "Gândește-te la un robinet care, după un punct, se deschide brusc de tot. LED-ul face la fel cu curentul. Rezistorul e îngustarea de pe țeavă: oricât s-ar deschide robinetul, nu trece mai mult decât lasă ea.",
+ "surse": [
+  {
+   "titlu": "When to use a resistor with an LED?",
+   "autor": "Gareth Branwyn, Make:",
+   "data": "7 aprilie 2009",
+   "url": "https://makezine.com/article/technology/when-to-use-a-resistor-with-an-led"
+  },
+  {
+   "titlu": "LED circuit",
+   "autor": "Wikipedia, mai mulți autori",
+   "data": "consultat în decembrie 2026",
+   "url": "https://en.wikipedia.org/wiki/LED_circuit",
+   "licenta": "CC BY-SA 4.0"
+  }
+ ],
+ "rostit": {
+  "LED-ul": "ledul",
+  "LED": "led",
+  "12": "doisprezece",
+  "2 kiloohmi": "doi kilo ohmi",
+  "5 miliamperi": "cinci mili amperi"
+ },
+ "timpi": {
+  "fraze": [
+   [
+    0.0
+   ],
+   [
+    3.31,
+    6.34
+   ],
+   [
+    11.79
+   ],
+   [
+    17.71,
+    21.99
+   ]
+  ],
+  "total": 28.43
+ }
+}

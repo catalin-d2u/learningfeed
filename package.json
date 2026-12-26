@@ -1,0 +1,1 @@
+{"name":"learningfeed","private":true,"type":"module","scripts":{"test":"node --test teste/*.test.mjs","verifica":"node unelte/verifica.mjs"}}

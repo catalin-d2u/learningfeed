@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<title>Learning Feed</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#14142b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Learning Feed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icoane/icon-180.png"><link rel="icon" href="icoane/icon-180.png">
+<link rel="preload" href="font/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head><body>
+<div id="ctl"><button id="sunet" aria-pressed="false">Pornește sunetul</button><button id="meniu">Meniu</button></div>
+<main id="feed"></main>
+<div id="msg" role="status"><span></span><button hidden>Anulează</button></div>
+
+<dialog id="foaie" aria-labelledby="foaie-t"><div class="cap-d"><h2 id="foaie-t"></h2><button class="inchide">Închide</button></div><div id="foaie-c"></div></dialog>
+
+<dialog id="clip" aria-labelledby="clip-t"><div class="player"><div id="yt"></div></div><h2 id="clip-t"></h2><p id="clip-p"></p><p id="clip-m" role="status"></p><button class="btn inchide">Înapoi la reel</button></dialog>
+
+<dialog id="panou" aria-labelledby="panou-t"><div class="cap-d"><h2 id="panou-t">Meniu</h2><button class="inchide">Închide</button></div>
+<section><h3>Ce domenii intră în feed</h3><div id="domenii" class="doua"></div>
+<label class="camp">Doar un domeniu acum<select id="unul"></select></label>
+<label class="comut"><input type="checkbox" id="relaxare"><span>Relaxare<small>Doar reels ușoare, bune când ești obosit. Oprește și generarea pe loc.</small></span></label></section>
+<section><h3>De unde vin reels-urile</h3>
+<label class="comut"><input type="radio" name="mod" value="lot"><span>Doar lotul<small>Pregătite dinainte, cu surse deschise și voce înregistrată.</small></span></label>
+<label class="comut"><input type="radio" name="mod" value="mix"><span>Lotul și generate pe loc<small>Unele sunt calculate în aplicație. Cu o cheie Gemini vin și reels scrise de AI din Wikipedia, neverificate.</small></span></label>
+<form id="fcheie"><label class="camp">Cheia Gemini<input id="cheie" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="rand"><button class="btn">Salvează cheia</button><button type="button" class="btn alt" id="cheie-x">Șterge cheia</button></div><p id="cheie-m" role="status"></p></form></section>
+<section><h3>Salvate</h3><div id="salvate"></div></section>
+<section><h3>Copie de siguranță</h3><p>Progresul stă doar pe acest telefon. Copia nu conține cheia Gemini.</p><div class="rand"><button class="btn" id="export">Descarcă o copie</button><label class="btn alt">Încarcă o copie<input type="file" id="import" accept=".json,application/json"></label></div><p id="copie-m" role="status"></p></section>
+<section><h3>Progres</h3><p id="progres"></p><button class="btn alt" id="reia">Arată din nou reels-urile văzute</button></section>
+</dialog>
+<noscript>Aplicația are nevoie de JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body></html>

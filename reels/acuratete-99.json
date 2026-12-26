@@ -1,0 +1,102 @@
+{
+ "id": "acuratete-99",
+ "domeniu": "AI",
+ "tema": "cum măsori un model",
+ "usor": false,
+ "titlu": "99% acuratețe și totuși inutil",
+ "idee": "Când cazul important e rar, acuratețea mare poate ascunde că modelul nu îl găsește deloc.",
+ "sablon": "comparatie",
+ "date": {
+  "mare": "99%",
+  "rare": [
+   63
+  ],
+  "scene": [
+   {
+    "nota": ""
+   },
+   {
+    "nota": "100 de e-mailuri",
+    "arataRar": true
+   },
+   {
+    "nota": "„E în regulă”, de 100 de ori",
+    "verdict": true
+   },
+   {
+    "nota": "Înșelătorii găsite: 0 din 1",
+    "verdict": true,
+    "arataRar": true,
+    "inel": true
+   }
+  ]
+ },
+ "scene": [
+  {
+   "fraze": [
+    "Un model are acuratețe de 99% și e complet inutil.",
+    "Cum se poate?"
+   ]
+  },
+  {
+   "fraze": [
+    "Ia 100 de e-mailuri, dintre care unul singur e o înșelătorie."
+   ]
+  },
+  {
+   "fraze": [
+    "Un model leneș spune de fiecare dată „e în regulă”.",
+    "Are dreptate în 99 de cazuri din 100."
+   ]
+  },
+  {
+   "fraze": [
+    "Dar a ratat exact mesajul care conta.",
+    "De aceea întrebi și câte dintre cazurile importante au fost găsite.",
+    "Aici, zero din unul.",
+    "Măsura asta se numește recall."
+   ]
+  }
+ ],
+ "simplu": "Un paznic care doarme tot anul poate spune: „În 364 de zile din 365 am avut dreptate, nu s-a întâmplat nimic.” Procentul e uriaș, dar singura zi importantă e cea în care a venit hoțul.",
+ "surse": [
+  {
+   "titlu": "Classification: Accuracy, recall, precision, and related metrics",
+   "autor": "Google, Machine Learning Crash Course",
+   "data": "actualizat la 12 ianuarie 2026",
+   "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+   "licenta": "CC BY 4.0"
+  }
+ ],
+ "rostit": {
+  "99%": "nouăzeci și nouă la sută",
+  "99 de": "nouăzeci și nouă de",
+  "100": "o sută",
+  "o sută de e-mailuri": "o sută de imeiluri",
+  "e-mailuri": "imeiluri",
+  "recall": "ricol"
+ },
+ "nota": "Exemplul cu 100 de e-mailuri este construit de noi, după ideea din sursă.",
+ "timpi": {
+  "fraze": [
+   [
+    0.0,
+    4.9
+   ],
+   [
+    6.19
+   ],
+   [
+    10.74,
+    14.2
+   ],
+   [
+    18.11,
+    20.79,
+    25.18,
+    26.7
+   ]
+  ],
+  "total": 29.41
+ }
+}

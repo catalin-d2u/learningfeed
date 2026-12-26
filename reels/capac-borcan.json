@@ -1,0 +1,77 @@
+{
+ "id": "capac-borcan",
+ "domeniu": "Life hacks",
+ "tema": "bucătărie",
+ "usor": true,
+ "titlu": "Capacul care nu se deschide",
+ "idee": "Apa caldă de la robinet, ținută doar pe capac, îl dilată puțin și îl slăbește.",
+ "sablon": "borcan",
+ "date": {},
+ "scene": [
+  {
+   "fraze": [
+    "Capacul unui borcan nu se mișcă deloc.",
+    "De ce ajută apa caldă?"
+   ]
+  },
+  {
+   "fraze": [
+    "Când se încălzește, metalul capacului se dilată, de regulă, ceva mai mult decât sticla."
+   ]
+  },
+  {
+   "fraze": [
+    "Mai important, capacul subțire se încălzește mult mai repede decât sticla groasă.",
+    "Se lărgește cu câteva sutimi de milimetru, iar strânsoarea slăbește."
+   ]
+  },
+  {
+   "fraze": [
+    "Ține doar capacul sub apă caldă de la robinet, câteva zeci de secunde.",
+    "Apoi șterge-l bine și răsucește."
+   ]
+  }
+ ],
+ "simplu": "Metalul cald se face puțin mai mare. Dacă încălzești numai capacul, el crește înaintea borcanului și nu mai strânge la fel de tare. Nu folosi apă clocotită: sticla rece poate crăpa.",
+ "surse": [
+  {
+   "titlu": "Opening a jar lid",
+   "autor": "HyperPhysics, Georgia State University",
+   "data": "consultat în decembrie 2026",
+   "url": "https://hyperphysics.gsu.edu/hbase/thermo/jarlid.html"
+  },
+  {
+   "titlu": "College Physics, 13.2 Thermal Expansion of Solids and Liquids",
+   "autor": "OpenStax",
+   "data": "consultat în decembrie 2026",
+   "url": "https://openstax.org/books/college-physics/pages/13-2-thermal-expansion-of-solids-and-liquids"
+  }
+ ],
+ "clip": {
+  "id": "OSgrwivwCZE",
+  "titlu": "Thermal Expansion with Ball and Ring",
+  "autor": "NormandinEdu",
+  "limba": "engleză"
+ },
+ "nota": "Durata sub apă este o recomandare practică, nu o valoare din surse.",
+ "timpi": {
+  "fraze": [
+   [
+    0.0,
+    2.62
+   ],
+   [
+    4.49
+   ],
+   [
+    10.62,
+    15.75
+   ],
+   [
+    20.61,
+    25.17
+   ]
+  ],
+  "total": 28.2
+ }
+}
