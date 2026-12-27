@@ -1,0 +1,67 @@
+# Compilează aplicația de iPhone pe un Mac din GitHub (gratuit pentru depozite publice).
+# ipa: fișier nesemnat pentru Sideloadly, pus la Releases, „iphone". teste: nucleul, atingeri reale în simulator, capturi pe ramura ci-capturi.
+name: ios
+on:
+  push: { branches: [main], paths: ["ios/**", "reels/**", "audio/**", ".github/workflows/ios.yml"] }
+  workflow_dispatch:
+concurrency: { group: ios, cancel-in-progress: true }
+permissions: { contents: write }
+jobs:
+  teste:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nucleu
+        run: cd ios/Nucleu && swift test 2>&1 | tee ../../nucleu.log | tail -40; exit ${PIPESTATUS[0]}
+      - run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Compilare pentru simulator
+        run: |
+          cd ios; UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;d=json.load(sys.stdin)["devices"];l=[x for k,v in sorted(d.items()) if "iOS" in k for x in v if x["name"].startswith("iPhone")];print((next((x for x in l if x["name"].endswith("Pro")),l[0]))["udid"])'); echo "UDID=$UDID" >> $GITHUB_ENV
+          xcodebuild -project LearningFeed.xcodeproj -scheme LearningFeed -destination "id=$UDID" -derivedDataPath build build-for-testing > ../build.log 2>&1 || { grep -E "error:|warning: unre" ../build.log | sort -u | head -60; exit 1; }
+      - name: Capturi
+        run: |
+          mkdir -p capturi; APP=ios/build/Build/Products/Debug-iphonesimulator/LearningFeed.app; BID=local.household.learningfeed
+          xcrun simctl boot $UDID || true; xcrun simctl bootstatus $UDID -b >/dev/null; xcrun simctl install $UDID $APP
+          fa() { n=$1; s=$2; shift 2; xcrun simctl launch --terminate-running-process $UDID $BID -proba "$@" >/dev/null; sleep $s; xcrun simctl io $UDID screenshot capturi/$n.png >/dev/null 2>&1; sips -Z 1000 capturi/$n.png >/dev/null; }
+          fa 00-incalzire 8; rm capturi/00*
+          python3 -c 'import json
+          for i in json.load(open("reels/index.json")):
+            r=json.load(open(f"reels/{i}.json"));T=[x[0] for x in r["timpi"]["fraze"]]+[r["timpi"]["total"]]
+            for s in range(4): print(i,s,round(T[s]+(T[s+1]-T[s])*.8,2))' > lista.txt
+          while read i s t; do fa $i-$s 1.6 -reel $i -la $t </dev/null; done < lista.txt
+          for k in rezistor umplere roti rare; do fa calc-$k 1.6 -reel $k -la 25; done
+          for e in meniu surse simplu; do fa ecran-$e 2.5 -ecran $e; done; fa ecran-clip 12 -ecran clip; fa ecran-pornire 3
+      - name: Atingeri în simulator
+        run: |
+          cd ios; xcodebuild -project LearningFeed.xcodeproj -scheme LearningFeed -destination "id=$UDID" -derivedDataPath build test-without-building > ../uiteste.log 2>&1; r=$?
+          grep -E "Test Case|error:|Executed" ../uiteste.log | tail -40; exit $r
+      - name: Păstrează capturile și jurnalele
+        if: always()
+        run: |
+          mkdir -p /tmp/o/capturi; cp capturi/*.png /tmp/o/capturi/ || true; for f in nucleu build uiteste; do [ -f $f.log ] && { grep -E "error|warning:|failed|passed|Executed" $f.log | tail -200; echo ----; tail -60 $f.log; } > /tmp/o/$f.txt; done || true
+          cd /tmp/o; git init -q -b ci-capturi; git add -A; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Capturi pentru $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ci-capturi
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Compilare pentru iPhone, nesemnată
+        run: |
+          cd ios; xcodebuild -project LearningFeed.xcodeproj -scheme LearningFeed -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -60; exit 1; }
+          APP=build/Build/Products/Release-iphoneos/LearningFeed.app; ls "$APP"; test "$(ls $APP/audio | wc -l)" -eq "$(ls $APP/reels | grep -vc index)"
+          mkdir -p build/ipa/Payload && cp -R "$APP" build/ipa/Payload/ && (cd build/ipa && zip -qry ../../LearningFeed.ipa Payload); ls -lh LearningFeed.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: LearningFeed-ipa, path: ios/LearningFeed.ipa }
+  release:
+    needs: [teste, ipa]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: LearningFeed-ipa }
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          gh release view iphone >/dev/null 2>&1 || gh release create iphone --target "$GITHUB_SHA" --title "Learning Feed pentru iPhone" --notes "Mereu ultima versiune. Se instalează cu Sideloadly, vezi docs/instalare-iphone.md."
+          gh release upload iphone LearningFeed.ipa --clobber
