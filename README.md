@@ -1,15 +1,15 @@
 # Learning Feed
 
-Aplicație personală de învățare, în română: reels scurte cu animație, voce și surse, de derulat ca pe Instagram. Se instalează din Safari pe ecranul principal al iPhone-ului.
+Aplicație personală de învățare, în română: reels scurte cu animație, voce și surse, de derulat ca pe Instagram. Aplicație nativă pentru iPhone.
 
-- Aplicația: https://catalin-d2u.github.io/learningfeed/
-- Pagina de test pentru iPhone: https://catalin-d2u.github.io/learningfeed/test/
-
-Adresele merg după ce GitHub Pages este pornit (Settings, Pages, ramura `main`, folderul `/ (root)`).
+- Instalare: [docs/instalare-iphone.md](docs/instalare-iphone.md)
+- Fișierul de instalare: [LearningFeed.ipa](https://github.com/catalin-d2u/learningfeed/releases/download/iphone/LearningFeed.ipa)
 
 ## Cum e făcută
 
-Site static, fără pas de construire. `js/feed.js` alege ce urmează, `js/sabloane.js` desenează, `js/voce.js` vorbește, `js/peloc.js` face reels pe loc, `js/stocare.js` ține progresul pe telefon, `sw.js` o face să meargă offline.
+`ios/` e aplicația nativă (SwiftUI, XcodeGen). `ios/Nucleu` are regulile feedului, generarea pe loc și starea, cu teste. `ios/App/Sources/Desene.swift` are șabloanele de animație. `reels/` și `audio/` intră întregi în aplicație. La fiecare schimbare, GitHub compilează, testează în simulator și pune fișierul la Releases; capturile sunt pe ramura `ci-capturi`.
+
+`index.html`, `js/`, `css/` și `test/` sunt prima variantă, pagina web. Rămân ca previzualizare rapidă a reels-urilor.
 
 ## Cum adaugi un reel
 

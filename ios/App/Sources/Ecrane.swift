@@ -120,7 +120,11 @@ struct CopieDoc: FileDocument {
 }
 struct MeniuView: View {
     @Bindable var m: Model; @Environment(\.dismiss) private var inchide
-    @State private var cheie = "", mesajCheie = "", mesajCopie = "", exporta = false, importa = false
+    @State private var cheie = ""
+    @State private var mesajCheie = ""
+    @State private var mesajCopie = ""
+    @State private var exporta = false
+    @State private var importa = false
     var body: some View {
         NavigationStack {
             Form {
