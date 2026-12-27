@@ -1,4 +1,4 @@
-# Compilează aplicația de iPhone pe un Mac din GitHub (gratuit pentru depozite publice).
+# Compilează aplicația de iPhone pe un Mac din GitHub (gratuit pentru depozite publice). Un singur job pe Mac, pentru că se așteaptă la rând după fiecare.
 # ipa: fișier nesemnat pentru Sideloadly, pus la Releases, „iphone". teste: nucleul, atingeri reale în simulator, capturi pe ramura ci-capturi.
 name: ios
 on:
@@ -9,7 +9,7 @@ permissions: { contents: write }
 jobs:
   teste:
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: Nucleu
@@ -19,6 +19,13 @@ jobs:
         run: |
           cd ios; UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;d=json.load(sys.stdin)["devices"];l=[x for k,v in sorted(d.items()) if "iOS" in k for x in v if x["name"].startswith("iPhone")];print((next((x for x in l if x["name"].endswith("Pro")),l[0]))["udid"])'); echo "UDID=$UDID" >> $GITHUB_ENV
           xcodebuild -project LearningFeed.xcodeproj -scheme LearningFeed -destination "id=$UDID" -derivedDataPath build build-for-testing > ../build.log 2>&1 || { grep -E "error:|warning: unre" ../build.log | sort -u | head -60; exit 1; }
+      - name: Compilare pentru iPhone, nesemnată
+        run: |
+          cd ios; xcodebuild -project LearningFeed.xcodeproj -scheme LearningFeed -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build-ipa CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > ../ipa.log 2>&1 || { grep -E "error:" ../ipa.log | sort -u | head -60; exit 1; }
+          APP=build-ipa/Build/Products/Release-iphoneos/LearningFeed.app; ls "$APP"; test "$(ls $APP/audio | wc -l)" -eq "$(ls $APP/reels | grep -vc index)"
+          mkdir -p build-ipa/ipa/Payload && cp -R "$APP" build-ipa/ipa/Payload/ && (cd build-ipa/ipa && zip -qry ../../LearningFeed.ipa Payload); ls -lh LearningFeed.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: LearningFeed-ipa, path: ios/LearningFeed.ipa }
       - name: Capturi
         run: |
           mkdir -p capturi; APP=ios/build/Build/Products/Debug-iphonesimulator/LearningFeed.app; BID=local.household.learningfeed
@@ -39,24 +46,11 @@ jobs:
       - name: Păstrează capturile și jurnalele
         if: always()
         run: |
-          mkdir -p /tmp/o/capturi; cp capturi/*.png /tmp/o/capturi/ || true; for f in nucleu build uiteste; do [ -f $f.log ] && { grep -E "error|warning:|failed|passed|Executed" $f.log | tail -200; echo ----; tail -60 $f.log; } > /tmp/o/$f.txt; done || true
+          mkdir -p /tmp/o/capturi; cp capturi/*.png /tmp/o/capturi/ || true; for f in nucleu build ipa uiteste; do [ -f $f.log ] && { grep -E "error|warning:|failed|passed|Executed" $f.log | tail -200; echo ----; tail -60 $f.log; } > /tmp/o/$f.txt; done || true
           cd /tmp/o; git init -q -b ci-capturi; git add -A; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Capturi pentru $GITHUB_SHA"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ci-capturi
-  ipa:
-    runs-on: macos-26
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - run: brew install xcodegen && cd ios && xcodegen generate
-      - name: Compilare pentru iPhone, nesemnată
-        run: |
-          cd ios; xcodebuild -project LearningFeed.xcodeproj -scheme LearningFeed -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -60; exit 1; }
-          APP=build/Build/Products/Release-iphoneos/LearningFeed.app; ls "$APP"; test "$(ls $APP/audio | wc -l)" -eq "$(ls $APP/reels | grep -vc index)"
-          mkdir -p build/ipa/Payload && cp -R "$APP" build/ipa/Payload/ && (cd build/ipa && zip -qry ../../LearningFeed.ipa Payload); ls -lh LearningFeed.ipa
-      - uses: actions/upload-artifact@v4
-        with: { name: LearningFeed-ipa, path: ios/LearningFeed.ipa }
   release:
-    needs: [teste, ipa]
+    needs: teste
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

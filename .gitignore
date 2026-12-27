@@ -3,3 +3,4 @@ ios/App/Info.plist
 ios/build
 ios/Nucleu/.build
 node_modules
+ios/build-ipa

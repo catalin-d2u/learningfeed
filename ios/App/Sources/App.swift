@@ -6,7 +6,7 @@ import Nucleu
     @Environment(\.scenePhase) private var faza
     var body: some Scene {
         WindowGroup {
-            FeedView(m: model).preferredColorScheme(.light)
+            FeedView(m: model).preferredColorScheme(model.foaie == nil && ["AI", "Electronică", "Embedded", "Automotive"].contains(model.pagina?.reel?.domeniu ?? "") ? .dark : .light)   // ceasul de sus se vede pe orice fundal
                 .onChange(of: faza) { _, f in if f != .active { model.opreste() } }
         }
     }
@@ -106,7 +106,7 @@ struct ReelView: View {
                 if let x = r.peloc { Text(x == "generat" ? "generat pe loc, neverificat" : "calculat pe loc").font(.onest(13)) }
             }.frame(maxWidth: .infinity, alignment: .leading).frame(height: 54).padding(.trailing, 112)
             DesenView(m: m, p: p, r: r, activ: activ)
-            Subtitrare(m: m, r: r, activ: activ).frame(height: 132)
+            Subtitrare(m: m, r: r, activ: activ).frame(height: 138)
             HStack(alignment: .top, spacing: 0) {
                 let s = m.st.salvate.contains(r.id)
                 actiune(s ? "bookmark.fill" : "bookmark", s ? "Salvat" : "Salvează") { m.comutaSalvat(r) }
@@ -153,6 +153,6 @@ struct Subtitrare: View {
     let m: Model, r: Reel, activ: Bool
     var body: some View {
         let s = r.subtitrare(la: activ ? m.t : 0)
-        Text(s.text).font(.onest(s.intrebare ? 28 : 22, s.intrebare ? .heavy : .medium)).lineSpacing(s.intrebare ? -2 : 2).minimumScaleFactor(0.6).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).accessibilityIdentifier("subtitrare")
+        Text(s.text).font(.onest(s.intrebare ? 28 : 22, s.intrebare ? .heavy : .medium)).lineSpacing(s.intrebare ? -2 : 2).minimumScaleFactor(0.6).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).padding(.bottom, 10).accessibilityIdentifier("subtitrare")
     }
 }

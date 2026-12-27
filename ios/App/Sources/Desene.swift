@@ -106,7 +106,7 @@ enum Desen {
             z.text(195, 66, d["rezistor"].text, 18, .centru)
         }
         z.rect(38, 176, 64, 104, 12, z.p.k); z.rect(56, 164, 28, 14, 4, z.p.k); z.text(70, 235, d["sursa"].text, 19, .centru, z.p.g)
-        z.grup(lim(real * 0.42), la: 320, 222) { $0.cerc(0, 0, 46 + real * 26, z.p.a) }
+        z.grup(lim(real * 0.42), la: 320, 222) { $0.cerc(0, 0, 46 + min(real, 0.9) * 26, z.p.a) }
         z.grup(la: 320, 222) { z in
             var b = Path(); b.move(to: P(-30, 34)); b.addLine(to: P(-30, -8)); b.addArc(center: P(0, -8), radius: 30, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false); b.addLine(to: P(30, 34)); b.closeSubpath()
             z.c.fill(b, with: .color(!ars && real > 0.05 ? z.p.a : z.p.g)); z.contur(b, 7); z.rect(-38, 32, 76, 14, 6, z.p.k)

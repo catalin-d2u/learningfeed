@@ -62,7 +62,7 @@ struct TextView<C: View>: View {
         NavigationStack {
             ScrollView { VStack(alignment: .leading, spacing: 14) { continut }.frame(maxWidth: .infinity, alignment: .leading).padding(18) }
                 .navigationTitle(titlu).navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .confirmationAction) { Button("Închide") { inchide() } } }
-        }.presentationDetents([.medium, .large]).foregroundStyle(Color(0x14142b))
+        }.presentationDetents([.medium, .large]).presentationBackground(.white).foregroundStyle(Color(0x14142b))
     }
 }
 struct SurseView: View {
