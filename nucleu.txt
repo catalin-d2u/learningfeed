@@ -1,0 +1,58 @@
+Test Case '-[NucleuTests.NucleuTests testAlternDomenii]' passed (0.010 seconds).
+Test Case '-[NucleuTests.NucleuTests testCalculate]' passed (0.012 seconds).
+Test Case '-[NucleuTests.NucleuTests testCopie]' passed (0.004 seconds).
+Test Case '-[NucleuTests.NucleuTests testGenerare]' passed (0.004 seconds).
+Test Case '-[NucleuTests.NucleuTests testLotulSeCiteste]' passed (0.001 seconds).
+Test Case '-[NucleuTests.NucleuTests testSemnatura]' passed (0.002 seconds).
+Test Case '-[NucleuTests.NucleuTests testVazutStiamRevine]' passed (0.000 seconds).
+Test Suite 'NucleuTests' passed at 2026-12-27 01:48:59.162.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.033 (0.034) seconds
+Test Suite 'NucleuPackageTests.xctest' passed at 2026-12-27 01:48:59.162.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.033 (0.034) seconds
+Test Suite 'All tests' passed at 2026-12-27 01:48:59.162.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.033 (0.038) seconds
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+----
+Building for debugging...
+[0/7] Write sources
+[0/7] /Users/runner/work/learningfeed/learningfeed/ios/Nucleu/.build/arm64-apple-macosx/debug/NucleuPackageTests.derived/runner.swift
+[2/7] Write sources
+[4/7] Write swift-version-7974D3F7F03D5E95.txt
+[6/10] Emitting module Nucleu
+[7/10] Compiling Nucleu Feed.swift
+[8/10] Compiling Nucleu Date.swift
+[9/11] Compiling Nucleu PeLoc.swift
+[10/13] Compiling NucleuTests NucleuTests.swift
+[11/13] Emitting module NucleuTests
+[12/15] Emitting module NucleuPackageTests
+[13/15] Compiling NucleuPackageTests runner.swift
+[13/15] Write Objects.LinkFileList
+[14/15] Linking NucleuPackageTests
+Build complete! (21.99s)
+Test Suite 'All tests' started at 2026-12-27 01:48:59.124.
+Test Suite 'NucleuPackageTests.xctest' started at 2026-12-27 01:48:59.128.
+Test Suite 'NucleuTests' started at 2026-12-27 01:48:59.128.
+Test Case '-[NucleuTests.NucleuTests testAlternDomenii]' started.
+Test Case '-[NucleuTests.NucleuTests testAlternDomenii]' passed (0.010 seconds).
+Test Case '-[NucleuTests.NucleuTests testCalculate]' started.
+Test Case '-[NucleuTests.NucleuTests testCalculate]' passed (0.012 seconds).
+Test Case '-[NucleuTests.NucleuTests testCopie]' started.
+Test Case '-[NucleuTests.NucleuTests testCopie]' passed (0.004 seconds).
+Test Case '-[NucleuTests.NucleuTests testGenerare]' started.
+Test Case '-[NucleuTests.NucleuTests testGenerare]' passed (0.004 seconds).
+Test Case '-[NucleuTests.NucleuTests testLotulSeCiteste]' started.
+Test Case '-[NucleuTests.NucleuTests testLotulSeCiteste]' passed (0.001 seconds).
+Test Case '-[NucleuTests.NucleuTests testSemnatura]' started.
+Test Case '-[NucleuTests.NucleuTests testSemnatura]' passed (0.002 seconds).
+Test Case '-[NucleuTests.NucleuTests testVazutStiamRevine]' started.
+Test Case '-[NucleuTests.NucleuTests testVazutStiamRevine]' passed (0.000 seconds).
+Test Suite 'NucleuTests' passed at 2026-12-27 01:48:59.162.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.033 (0.034) seconds
+Test Suite 'NucleuPackageTests.xctest' passed at 2026-12-27 01:48:59.162.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.033 (0.034) seconds
+Test Suite 'All tests' passed at 2026-12-27 01:48:59.162.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.033 (0.038) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

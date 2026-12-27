@@ -1,0 +1,73 @@
+2026-12-27 01:59:01.026 xcodebuild[15959:51410] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+Test Case '-[UITeste.FluxTeste testDerulareSalvareAnulare]' passed (51.642 seconds).
+2026-12-27 01:59:49.138 xcodebuild[15959:51410] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+Test Case '-[UITeste.FluxTeste testUnDomeniuSiCapat]' passed (33.331 seconds).
+2026-12-27 02:00:22.511 xcodebuild[15959:51410] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+Test Case '-[UITeste.FluxTeste testVoceSiPauza]' passed (30.149 seconds).
+Test Suite 'FluxTeste' passed at 2026-12-27 02:00:51.502.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 115.122 (115.126) seconds
+Test Suite 'UITeste.xctest' passed at 2026-12-27 02:00:51.504.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 115.122 (115.128) seconds
+Test Suite 'All tests' passed at 2026-12-27 02:00:51.505.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 115.122 (115.132) seconds
+----
+    t =     7.65s Find the "subtitrare" StaticText
+    t =     7.70s Tap "Pornește sunetul" Button
+    t =     7.70s     Wait for local.household.learningfeed to idle
+    t =     7.71s     Find the "Pornește sunetul" Button
+    t =     7.80s     Check for interrupting elements affecting "speaker.slash.fill" Button
+    t =     7.85s     Synthesize event
+    t =     8.17s     Wait for local.household.learningfeed to idle
+    t =     8.78s Waiting 2.0s for "Oprește sunetul" Button to exist
+    t =     9.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Oprește sunetul" Button`
+    t =     9.83s         Checking existence of `"Oprește sunetul" Button`
+    t =    21.91s Get all elements bound by index for: Elements matching predicate '"subtitrare" IN identifiers'
+    t =    21.99s Find the "subtitrare" StaticText
+    t =    22.12s Find the "subtitrare" StaticText
+    t =    22.16s Checking existence of `"Vocea acestui reel nu poate porni. Textul rămâne pe ecran." StaticText`
+    t =    22.22s Swipe up Target Application 'local.household.learningfeed'
+    t =    22.22s     Wait for local.household.learningfeed to idle
+    t =    22.25s     Find the Target Application 'local.household.learningfeed'
+    t =    22.29s     Check for interrupting elements affecting "Learning Feed" Application
+    t =    22.36s     Synthesize event
+    t =    22.80s     Wait for local.household.learningfeed to idle
+    t =    24.94s Checking existence of `"Ce ai descoperit" StaticText`
+    t =    24.99s Find the "Ce ai descoperit" StaticText
+    t =    25.06s Get all elements bound by index for: Elements matching predicate 'label == "Gata"'
+    t =    25.10s Find the Button (Element at index 0)
+    t =    25.17s Tap "Gata" Button
+    t =    25.17s     Wait for local.household.learningfeed to idle
+    t =    25.18s     Find the "Gata" Button
+    t =    25.23s     Check for interrupting elements affecting "Gata" Button
+    t =    25.30s     Synthesize event
+    t =    25.61s     Wait for local.household.learningfeed to idle
+    t =    25.62s Waiting 2.0s for "Gata pe acum" StaticText to exist
+    t =    26.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Gata pe acum" StaticText`
+    t =    26.67s         Checking existence of `"Gata pe acum" StaticText`
+    t =    26.72s Tap "Mai stau puțin" Button
+    t =    26.72s     Wait for local.household.learningfeed to idle
+    t =    26.72s     Find the "Mai stau puțin" Button
+    t =    26.75s     Check for interrupting elements affecting "Mai stau puțin" Button
+    t =    26.81s     Synthesize event
+    t =    27.15s     Wait for local.household.learningfeed to idle
+    t =    29.28s Get all elements bound by index for: Elements matching predicate '"subtitrare" IN identifiers'
+    t =    29.36s Find the "subtitrare" StaticText
+    t =    29.49s Find the "subtitrare" StaticText
+    t =    29.53s Tear Down
+Test Case '-[UITeste.FluxTeste testVoceSiPauza]' passed (30.149 seconds).
+Test Suite 'FluxTeste' passed at 2026-12-27 02:00:51.502.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 115.122 (115.126) seconds
+Test Suite 'UITeste.xctest' passed at 2026-12-27 02:00:51.504.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 115.122 (115.128) seconds
+Test Suite 'All tests' passed at 2026-12-27 02:00:51.505.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 115.122 (115.132) seconds
+2026-12-27 02:01:47.974 xcodebuild[15959:51410] [MT] IDETestOperationsObserverDebug: 192.107 elapsed -- Testing started completed.
+2026-12-27 02:01:47.989 xcodebuild[15959:51410] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 02:01:47.989 xcodebuild[15959:51410] [MT] IDETestOperationsObserverDebug: 192.107 sec, +192.107 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/learningfeed/learningfeed/ios/build/Logs/Test/Test-LearningFeed-2026.12.27_01-58-27-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
